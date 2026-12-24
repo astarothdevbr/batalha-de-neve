@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#0b1430">
+  <title>Batalha de Neve — Online</title>
+  <link rel="icon" href="assets/star.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="game">
+    <canvas id="canvas"></canvas>
+
+    <div id="hud" class="hidden">
+      <div id="hud-cards">
+        <div class="hcard" id="hcard-0"><span class="hname" id="hname-0">—</span><span class="hbar"><span class="hfill" id="hfill-0"></span></span><span class="hpts" id="hpts-0">0</span></div>
+        <div class="hcard" id="hcard-1"><span class="hname" id="hname-1">—</span><span class="hbar"><span class="hfill" id="hfill-1"></span></span><span class="hpts" id="hpts-1">0</span></div>
+        <div class="hcard" id="hcard-2"><span class="hname" id="hname-2">—</span><span class="hbar"><span class="hfill" id="hfill-2"></span></span><span class="hpts" id="hpts-2">0</span></div>
+        <div class="hcard" id="hcard-3"><span class="hname" id="hname-3">—</span><span class="hbar"><span class="hfill" id="hfill-3"></span></span><span class="hpts" id="hpts-3">0</span></div>
+      </div>
+      <div class="hud-center"><div id="hud-time">1:30</div><div id="hud-target">Primeiro a 5 pontos</div></div>
+    </div>
+
+    <div id="banner" class="hidden"></div>
+
+    <div id="overlay-menu" class="overlay">
+      <h1>Batalha de Neve</h1>
+      <p class="subtitle">Online · 1v1 ou até 4 jogadores</p>
+      <p class="hint">Escolha seu personagem:</p>
+      <div class="picker" id="picker"></div>
+      <button id="btn-create" class="btn">Criar sala</button>
+      <div class="join-row">
+        <input id="code-input" maxlength="4" placeholder="CÓDIGO" autocomplete="off" autocapitalize="characters" spellcheck="false">
+        <button id="btn-join" class="btn btn2">Entrar</button>
+      </div>
+      <p id="menu-msg" class="msg"></p>
+      <p class="controls-hint">← → andar · Espaço pular · Z ou clique do mouse atirar (segure para carregar) · <a href="/" target="_top">Início / Loja</a></p>
+    </div>
+
+    <div id="overlay-lobby" class="overlay hidden">
+      <h2>Sala <span id="lobby-code">----</span></h2>
+      <p id="lobby-msg" class="msg"></p>
+      <ul id="lobby-list" class="lobby-list"></ul>
+      <button id="btn-start" class="btn hidden">Começar a partida</button>
+      <p id="lobby-hint" class="hint">Aguardando o anfitrião começar…</p>
+      <button id="btn-leave-lobby" class="btn btn2">Sair da sala</button>
+    </div>
+
+    <div id="overlay-end" class="overlay hidden">
+      <h1 id="end-title"></h1>
+      <p id="end-score"></p>
+      <p id="end-coins" class="subtitle"></p>
+      <p id="end-hint" class="hint"></p>
+      <button id="btn-again" class="btn">Jogar de novo</button>
+      <button id="btn-back" class="btn btn2">Sair da sala</button>
+      <a class="link" href="/" target="_top">Início / Loja</a>
+    </div>
+
+    <div id="rotate-hint">↻ Gire o celular para uma tela maior</div>
+
+    <div id="touch-controls" class="hidden">
+      <div class="tc-group">
+        <div id="tc-left" class="tc-btn">◀</div>
+        <div id="tc-right" class="tc-btn">▶</div>
+      </div>
+      <div class="tc-group">
+        <div id="tc-jump" class="tc-btn">⤒</div>
+        <div id="tc-shoot" class="tc-btn shoot">❄</div>
+      </div>
+    </div>
+  </div>
+  <script src="js/game.js"></script>
+</body>
+</html>

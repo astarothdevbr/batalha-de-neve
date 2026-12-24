@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#0b1430">
+  <title>O Presente Perdido — Aventura de Natal 16-bit</title>
+  <link rel="icon" href="assets/star.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="game">
+    <canvas id="canvas" width="480" height="270"></canvas>
+
+    <div id="hud" class="hidden">
+      <span id="hud-scene">Cena 1 de 5</span>
+      <span id="hud-stars">🪙 0  ⭐ 0/17</span>
+    </div>
+
+    <div id="rotate-hint">↻ Gire o celular para uma tela maior</div>
+
+    <div id="overlay-title" class="overlay">
+      <img src="assets/gift_px.png" alt="" class="title-icon px">
+      <h1>O Presente Perdido</h1>
+      <p class="subtitle">Uma aventura de Natal em família</p>
+      <p class="hint" id="title-hint">Ajude o Arthur a encontrar o presente de Natal<br>que sumiu na neve.</p>
+      <button id="btn-start" class="btn">Começar a aventura</button>
+      <p class="controls-hint">← → andar · Espaço pular · Shift ou X correr / pulo giratório<br>(no celular, use os botões na tela: B correr · A pular)</p>
+    </div>
+
+    <div id="overlay-story" class="overlay hidden">
+      <h2 id="story-title"></h2>
+      <p id="story-text"></p>
+      <button id="btn-continue" class="btn">Vamos!</button>
+    </div>
+
+    <div id="overlay-end" class="overlay hidden">
+      <img src="assets/santa_px.png" alt="" class="title-icon px">
+      <h1>Feliz Natal!</h1>
+      <p id="end-text"></p>
+      <button id="btn-again" class="btn">Jogar de novo</button>
+    </div>
+
+    <div id="touch-controls" class="hidden">
+      <div class="tc-group">
+        <div id="tc-left" class="tc-btn">◀</div>
+        <div id="tc-right" class="tc-btn">▶</div>
+      </div>
+      <div class="tc-group">
+        <div id="tc-run" class="tc-btn">B</div>
+        <div id="tc-jump" class="tc-btn">⤒</div>
+      </div>
+    </div>
+  </div>
+  <script src="js/game.js"></script>
+</body>
+</html>

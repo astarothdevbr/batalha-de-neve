@@ -1,0 +1,17 @@
+{
+  "name": "batalha-de-neve",
+  "version": "1.0.0",
+  "description": "Batalha de Neve - online 1v1 ate 4",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "dependencies": {
+    "ws": "^8.23.3"
+  }
+}

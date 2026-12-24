@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <!-- rosto -->
+  <circle cx="60" cy="62" r="26" fill="#f4c9a1"/>
+  <!-- barba -->
+  <path d="M36 68c2 20 11 36 24 36s22-16 24-36c-6 8-15 11-24 11s-18-3-24-11z" fill="#ffffff"/>
+  <!-- bigode -->
+  <path d="M60 72c-3-4-9-4-13-1 2 4 7 6 13 3 6 3 11 1 13-3-4-3-10-3-13 1z" fill="#ffffff"/>
+  <!-- nariz -->
+  <ellipse cx="60" cy="68" rx="5.5" ry="4.5" fill="#e8a17a"/>
+  <!-- olhos -->
+  <circle cx="49" cy="57" r="3.2" fill="#2b1b12"/>
+  <circle cx="71" cy="57" r="3.2" fill="#2b1b12"/>
+  <circle cx="50" cy="56" r="1.1" fill="#fff"/>
+  <circle cx="72" cy="56" r="1.1" fill="#fff"/>
+  <!-- chapéu -->
+  <path d="M40 44c3-18 15-28 34-26l2 10c-10 6-17 15-21 26z" fill="#d62828"/>
+  <path d="M33 46c14-6 33-5 46 0l-3 10c-13-5-29-5-40 0z" fill="#ffffff"/>
+  <circle cx="80" cy="22" r="7" fill="#ffffff"/>
+</svg>
