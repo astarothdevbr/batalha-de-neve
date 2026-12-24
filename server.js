@@ -11,7 +11,7 @@ const { WebSocketServer } = require('ws');
 
 const PORT = Number(process.env.PORT || process.argv[2] || 8080);
 const PUB_DIR = path.join(__dirname, 'public');
-const NATAL_DIR = path.join(__dirname, '..', 'jogo-natal');
+const NATAL_DIR = fs.existsSync(path.join(__dirname, 'jogo-natal')) ? path.join(__dirname, 'jogo-natal') : path.join(__dirname, '..', 'jogo-natal');
 
 /* ---------- Mundo ---------- */
 const W = 960, H = 540, GROUND_Y = 448;
