@@ -850,12 +850,19 @@
     if (face < 0) ctx.scale(-1, 1);
     const spr = IMGS['ach_' + c.id + '.png'];
     if (spr && spr.naturalWidth) {
-      const cw = Math.round(spr.naturalWidth / 5), ch = spr.naturalHeight, S = 2;
+      const nF = (spr.naturalWidth % 9 === 0 && spr.naturalWidth >= 576) ? 9 : 5;
+      const cw = Math.round(spr.naturalWidth / nF), ch = spr.naturalHeight, S = 2;
       const gap = ch === 64 ? 5 : 0;
       let fr = 0;
-      if (!o.onGround) fr = 4;
-      else if (o.moving) fr = 2 + (Math.floor(animT * 12) % 2);
-      else fr = (Math.floor(t * 2.2) % 2);
+      if (nF === 9) {
+        if (!o.onGround) fr = 8;
+        else if (o.moving) fr = 4 + (Math.floor(animT * 12) % 4);
+        else fr = (Math.floor(t * 5) % 4);
+      } else {
+        if (!o.onGround) fr = 4;
+        else if (o.moving) fr = 2 + (Math.floor(animT * 12) % 2);
+        else fr = (Math.floor(t * 2.2) % 2);
+      }
       ctx.drawImage(spr, fr * cw, 0, cw, ch, -Math.round(cw * S / 2), -ch * S + gap * S, cw * S, ch * S);
     } else if (c.kind === 'dog') drawDogHero(c, o.moving, o.gallop, o);
     else drawKidHero(c, o.moving, o.gallop, o);
