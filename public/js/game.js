@@ -18,8 +18,8 @@
   const MAX_HP = 100, TARGET_POINTS = 5, MATCH_TIME = 90;
 
   const CHARS = [
-    { id: 'arthur', name: 'Arthur', kind: 'dog', color: '#f6ead4', body: '#f6ead4', ear: '#a9744a', scarf: '#d32f2f', bow: false },
-    { id: 'malu', name: 'Malu', kind: 'dog', color: '#d9a066', body: '#d9a066', ear: '#6e4526', scarf: '#2e9e6b', bow: true },
+    { id: 'arthur', name: 'Arthur', kind: 'kid', color: '#d9412f', coat: '#d9412f', hat: '#fff3d6', scarf: '#2f6fd0', hair: '#b5824f', skin: '#f4c9a1', boots: '#3a2a1c', mitten: '#fff3d6', pom: '#fff3d6', braid: false },
+    { id: 'malu', name: 'Malu', kind: 'kid', color: '#2e9e6b', coat: '#2e9e6b', hat: '#ffd166', scarf: '#ffd166', hair: '#b5824f', skin: '#f4c9a1', boots: '#3a2a1c', mitten: '#ffd166', pom: '#fff3d6', braid: false },
     { id: 'luiz', name: 'Luiz', kind: 'kid', color: '#2f6fd0', coat: '#2f6fd0', hat: '#ffd166', scarf: '#ffd166', hair: '#5a3a22', skin: '#f4c9a1', boots: '#3a2a1c', mitten: '#ffd166', pom: '#fff3d6', braid: false },
     { id: 'renata', name: 'Renata', kind: 'kid', color: '#ff86b3', coat: '#ff86b3', hat: '#ffffff', scarf: '#b58cff', hair: '#7a4a2a', skin: '#f4c9a1', boots: '#5a3a6a', mitten: '#b58cff', pom: '#ff86b3', braid: true }
   ];
@@ -850,13 +850,13 @@
     if (face < 0) ctx.scale(-1, 1);
     const spr = IMGS['ach_' + c.id + '.png'];
     if (spr && spr.naturalWidth) {
-      const dog = c.kind === 'dog';
-      const cw = dog ? 44 : 40, ch = dog ? 36 : 60, S = 2;
+      const cw = Math.round(spr.naturalWidth / 5), ch = spr.naturalHeight, S = 2;
+      const gap = ch === 64 ? 5 : 0;
       let fr = 0;
       if (!o.onGround) fr = 4;
       else if (o.moving) fr = 2 + (Math.floor(animT * 12) % 2);
       else fr = (Math.floor(t * 2.2) % 2);
-      ctx.drawImage(spr, fr * cw, 0, cw, ch, -Math.round(cw * S / 2), -ch * S, cw * S, ch * S);
+      ctx.drawImage(spr, fr * cw, 0, cw, ch, -Math.round(cw * S / 2), -ch * S + gap * S, cw * S, ch * S);
     } else if (c.kind === 'dog') drawDogHero(c, o.moving, o.gallop, o);
     else drawKidHero(c, o.moving, o.gallop, o);
     drawBallInHand(o, 42, -46);
