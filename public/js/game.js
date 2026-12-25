@@ -88,11 +88,16 @@
   let dpr = 1;
   const PIX = 3; // tamanho do "pixel" na tela (visual 16-bit, chunky)
   function resize() {
-    dpr = 1;
-    canvas.width = Math.max(320, Math.ceil(window.innerWidth / PIX));
-    canvas.height = Math.max(180, Math.ceil(window.innerHeight / PIX));
+    dpr = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
+    const vv = window.visualViewport;
+    const vw = (vv && vv.width) || window.innerWidth;
+    const vh = (vv && vv.height) || window.innerHeight;
+    canvas.width = Math.max(320, Math.round(vw * dpr / PIX));
+    canvas.height = Math.max(180, Math.round(vh * dpr / PIX));
   }
   window.addEventListener('resize', resize);
+  window.addEventListener('orientationchange', () => setTimeout(resize, 200));
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', resize);
   resize();
 
   /* ---------- Áudio ---------- */

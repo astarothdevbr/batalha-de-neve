@@ -19,6 +19,7 @@ const GRAV = 2300, JUMP_V = -880, SPEED = 320, HERO_W = 64;
 const ARENA_W = 3200;
 const MAX_HP = 100, TARGET_POINTS = 5, MATCH_TIME = 90;
 const RESPAWN_S = 3, SPAWN_INVULN = 1200, HIT_INVULN = 800;
+const HEAL_WINDOW_S = 3.8, JUMP_BUF_MS = 130, COYOTE_MS = 90, STEP_UP_PX = 16;
 const CHARGE_TIME = 0.7, COUNTDOWN_MS = 2500;
 const STAR_HEAL = 20, STAR_RESPAWN_MS = 9000, STARS_ACTIVE = 3;
 const MAX_PLAYERS = 4;
@@ -75,6 +76,7 @@ function createPlayer(slot, ch, skin) {
   return {
     slot, ch, skin, x: SPAWNS[slot], y: GROUND_Y, vy: 0, onGround: true,
     face: slot % 2 === 0 ? 1 : -1, hp: MAX_HP, invUntil: 0, alive: true,
+    healStart: 0, healEnd: 0, healFrom: MAX_HP, jumpAt: 0, groundAt: 0,
     respawnAt: 0, charging: false, charge: 0, nextShot: 0,
     keys: { l: false, r: false }, jumpQ: false, moving: false, points: 0
   };
@@ -93,6 +95,7 @@ function resetPlayers(room) {
     if (!p) continue;
     p.x = SPAWNS[i]; p.y = GROUND_Y; p.vy = 0; p.onGround = true; p.hp = MAX_HP;
     p.alive = true; p.respawnAt = 0; p.invUntil = 0; p.charging = false; p.charge = 0;
+    p.healEnd = 0; p.jumpAt = 0; p.groundAt = 0; p.jumpQ = false;
     p.nextShot = 0; p.points = 0; p.keys.l = false; p.keys.r = false; p.jumpQ = false;
     p.face = i % 2 === 0 ? 1 : -1;
   }
@@ -214,6 +217,14 @@ function updatePlayers(room, now, dt) {
       continue;
     }
 
+    /* cura ao matar: linear de healFrom ate 100% dentro de HEAL_WINDOW_S */
+    if (p.healEnd && now < p.healEnd) {
+      const hw = Math.max(1, p.healEnd - p.healStart);
+      const ht = Math.min(1, (now - p.healStart) / hw);
+      p.hp = Math.max(p.hp, Math.min(MAX_HP, p.healFrom + (MAX_HP - p.healFrom) * ht));
+      if (p.hp >= MAX_HP) p.healEnd = 0;
+    }
+
     const k = p.keys;
     const vx = (k.r ? SPEED : 0) - (k.l ? SPEED : 0);
     if (vx !== 0) p.face = vx > 0 ? 1 : -1;
@@ -225,7 +236,8 @@ function updatePlayers(room, now, dt) {
 
     let bumped = false;
     for (const s of SOLIDS) {
-      if (nx + HERO_W > s.x + 4 && nx < s.x + s.w - 4 && p.y > s.y + 8) {
+      if (nx + HERO_W > s.x && nx < s.x + s.w && p.y > s.y + 6) {
+        if (p.y - s.y <= STEP_UP_PX) { p.y = s.y; p.vy = 0; p.onGround = true; continue; }
         if (vx > 0) { nx = Math.min(nx, s.x - HERO_W); bumped = true; }
         else if (vx < 0) { nx = Math.max(nx, s.x + s.w); bumped = true; }
       }
@@ -233,9 +245,14 @@ function updatePlayers(room, now, dt) {
     p.x = nx;
     if (bumped && p.onGround) p.jumpQ = true;
 
-    if (p.jumpQ) {
-      if (p.onGround) { p.vy = JUMP_V; p.onGround = false; }
+    /* pulo com buffer (130 ms) + coyote time (90 ms) */
+    if (p.onGround) p.groundAt = now;
+    const canJump = p.onGround || (now - p.groundAt <= COYOTE_MS && p.vy >= 0);
+    if ((p.jumpQ || (p.jumpAt && now <= p.jumpAt)) && canJump) {
+      p.vy = JUMP_V; p.onGround = false; p.jumpAt = 0; p.jumpQ = false;
+    } else {
       p.jumpQ = false;
+      if (p.jumpAt && now > p.jumpAt) p.jumpAt = 0;
     }
 
     p.vy += GRAV * dt;
@@ -290,9 +307,15 @@ function updateProjs(room, now, dt) {
             q.respawnAt = now + RESPAWN_S * 1000;
             q.charging = false;
             q.charge = 0;
+            q.healEnd = 0;
             const killer = room.players[b.owner];
             if (killer) {
               killer.points++;
+              if (killer.alive && killer.hp < MAX_HP) {
+                killer.healStart = now;
+                killer.healEnd = now + HEAL_WINDOW_S * 1000;
+                killer.healFrom = killer.hp;
+              }
               if (killer.points >= TARGET_POINTS) endMatch(room, now, killer.slot);
             }
           }
@@ -468,7 +491,7 @@ wss.on('connection', ws => {
       if (!p) return;
       p.keys.l = !!m.l;
       p.keys.r = !!m.r;
-      if (m.j) p.jumpQ = true;
+      if (m.j) { p.jumpQ = true; p.jumpAt = now + JUMP_BUF_MS; }
       const sh = !!m.sh;
       if (sh && !p.charging) { p.charging = true; p.charge = 0; }
       if (!sh && p.charging) {
@@ -494,11 +517,6 @@ const MIME = {
   '.json': 'application/json; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
-  '.jpg': 'image/jpeg',
-  '.jpeg': 'image/jpeg',
-  '.webp': 'image/webp',
-  '.wav': 'audio/wav',
-  '.mp3': 'audio/mpeg',
   '.ico': 'image/x-icon',
   '.txt': 'text/plain; charset=utf-8'
 };
